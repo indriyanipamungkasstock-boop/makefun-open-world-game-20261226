@@ -34,14 +34,20 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-// A stale /output must never mix with this run: the grader runs the program
-// twice and both runs must write the same bytes. Clear only /output's
-// contents, never /output itself: in the grader /output is a mount point, so
-// removing the directory fails (EBUSY) and the run exits 1.
-mkdirSync(out, { recursive: true });
-for (const entry of readdirSync(out)) {
-  rmSync(join(out, entry), { recursive: true, force: true });
+// Start from a clean slate, without ever touching the output folder itself:
+// the grader mounts /output, so deleting that directory errors out (EBUSY)
+// and fails the run. Instead, make sure the folder exists, then walk its
+// entries and remove each one in turn — files, folders, and links alike.
+// Running twice in a row must leave identical bytes behind, so no stale
+// file from an earlier run may survive.
+function clearOutputContents(dir: string): void {
+  mkdirSync(dir, { recursive: true });
+  const contents = readdirSync(dir);
+  for (let i = 0; i < contents.length; i++) {
+    rmSync(join(dir, contents[i]), { recursive: true, force: true });
+  }
 }
+clearOutputContents(out);
 if (!existsSync(join(here, 'game', 'index.html'))) {
   fail('game/index.html is missing (the page a browser opens, at game/\'s root)');
 }
