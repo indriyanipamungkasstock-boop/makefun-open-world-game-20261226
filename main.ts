@@ -9,7 +9,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -35,9 +35,13 @@ function fail(message: string): never {
 }
 
 // A stale /output must never mix with this run: the grader runs the program
-// twice and both runs must write the same bytes.
-rmSync(out, { recursive: true, force: true });
+// twice and both runs must write the same bytes. Clear only /output's
+// contents, never /output itself: in the grader /output is a mount point, so
+// removing the directory fails (EBUSY) and the run exits 1.
 mkdirSync(out, { recursive: true });
+for (const entry of readdirSync(out)) {
+  rmSync(join(out, entry), { recursive: true, force: true });
+}
 if (!existsSync(join(here, 'game', 'index.html'))) {
   fail('game/index.html is missing (the page a browser opens, at game/\'s root)');
 }
