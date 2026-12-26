@@ -1,8 +1,8 @@
 # Ember Isles — Lantern Courier
 
-[![make.fun](https://make.fun/badge/competition/best-open-world-game-20261224-0000)](https://make.fun/bounty/best-open-world-game-20261224-0000)
-[![make.fun](https://make.fun/badge/entry/best-open-world-game-20261224-0000)](https://make.fun/bounty/best-open-world-game-20261224-0000)
-[![make.fun](https://make.fun/badge/play/best-open-world-game-20261224-0000)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/indriyanipamungkasstock-boop/makefun-open-world-game-20261226/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/indriyanipamungkasstock-boop/makefun-open-world-game-20261226/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 
 An original open-world game for the [make.fun best open world game bounty](https://make.fun/bounty/best-open-world-game-20261224-0000).
 
